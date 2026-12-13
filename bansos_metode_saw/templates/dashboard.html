@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat s-total"><strong>{{ total }}</strong><span>Total pendaftar</span></div>
+  <div class="stat s-layak"><strong>{{ layak }}</strong><span>Layak menerima</span></div>
+  <div class="stat s-tidak"><strong>{{ tidak_layak }}</strong><span>Tidak layak</span></div>
+  <div class="stat s-belum"><strong>{{ belum }}</strong><span>Belum dihitung</span></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h2>Sepuluh peringkat teratas</h2>
+    {% if top %}
+    <div class="bars">
+      {% for t in top %}
+      <div class="row">
+        <span class="nama">{{ t.ranking }}. {{ t.nama }}</span>
+        <div class="track"><div class="fill {{ '' if t.status=='Layak' else 'tidak' }}" style="width:{{ (t.nilai_preferensi*100)|round(1) }}%"></div></div>
+        <span>{{ '%.3f'|format(t.nilai_preferensi) }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="hint">Batang hijau gelap = layak, abu-abu = tidak layak.</p>
+    {% else %}
+    <p class="kosong">Belum ada hasil. <a href="{{ url_for('proses') }}">Jalankan proses SAW</a> untuk melihat ranking.</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>Pendaftar terbaru</h2>
+    <table>
+      <tr><th>Nama</th><th>NIK</th></tr>
+      {% for p in terbaru %}<tr><td>{{ p.nama }}</td><td>{{ p.nik }}</td></tr>
+      {% else %}<tr><td colspan="2" class="kosong">Belum ada data.</td></tr>{% endfor %}
+    </table>
+    <div class="bar-actions"><a class="btn sec" href="{{ url_for('tambah') }}">Tambah calon penerima</a></div>
+  </div>
+</div>
+{% endblock %}

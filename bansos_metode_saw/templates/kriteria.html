@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block heading %}Kriteria dan bobot{% endblock %}
+{% block content %}
+<form method="post" class="card">
+  <p>Benefit: makin besar nilainya, makin layak. Cost: makin kecil nilainya, makin layak. Total bobot harus 1,00.</p>
+  <table>
+    <tr><th>Kode</th><th>Kriteria</th><th style="width:140px">Bobot</th><th style="width:160px">Jenis</th></tr>
+    {% for k in rows %}
+    <tr>
+      <td>{{ k.kode }}</td><td>{{ k.nama }}</td>
+      <td><input name="bobot_{{ k.kode }}" value="{{ k.bobot }}" aria-label="Bobot {{ k.nama }}" inputmode="decimal"></td>
+      <td><select name="jenis_{{ k.kode }}" aria-label="Jenis {{ k.nama }}">
+        <option value="benefit" {{ 'selected' if k.jenis=='benefit' }}>Benefit</option>
+        <option value="cost" {{ 'selected' if k.jenis=='cost' }}>Cost</option></select></td>
+    </tr>
+    {% endfor %}
+    <tr><th colspan="2">Total</th><th colspan="2">{{ '%.2f'|format(rows|sum(attribute='bobot')) }}</th></tr>
+  </table>
+  <div class="bar-actions"><button class="btn">Simpan bobot</button></div>
+</form>
+{% endblock %}

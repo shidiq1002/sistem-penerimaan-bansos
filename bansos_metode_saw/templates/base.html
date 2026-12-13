@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sistem Penerimaan Bansos{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% set hal = request.endpoint %}
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand"><b>Penerimaan Bansos</b><span>Seleksi dengan metode SAW</span></div>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'aktif' if hal=='dashboard' }}">Dashboard</a>
+    <a href="{{ url_for('penerima') }}" class="{{ 'aktif' if hal in ('penerima','tambah','ubah') }}">Data calon penerima</a>
+    <a href="{{ url_for('kriteria') }}" class="{{ 'aktif' if hal=='kriteria' }}">Kriteria dan bobot</a>
+    <a href="{{ url_for('proses') }}" class="{{ 'aktif' if hal=='proses' }}">Proses SAW</a>
+    <a href="{{ url_for('hasil') }}" class="{{ 'aktif' if hal=='hasil' }}">Hasil perankingan</a>
+    <a href="{{ url_for('logout') }}" class="keluar">Keluar</a>
+  </nav>
+  <main>
+    <div class="topbar"><h1>{% block heading %}{% endblock %}</h1><span class="user">Masuk sebagai {{ session.user }}</span></div>
+    {% for kategori, pesan in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ kategori }}">{{ pesan }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

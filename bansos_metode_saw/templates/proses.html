@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block heading %}Proses SAW{% endblock %}
+{% macro tabel(baris, krit, desimal) %}
+<div class="scroll"><table>
+  <tr><th>Alternatif</th>{% for k in krit %}<th class="n" title="{{ k.nama }}">{{ k.kode }}</th>{% endfor %}</tr>
+  {% for b in baris %}<tr><td>{{ b.nama }}</td>
+    {% for k in krit %}<td class="n">{{ b[k.kode] if not desimal else '%.4f'|format(b[k.kode]) }}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% endmacro %}
+{% block content %}
+<form method="post" class="card">
+  <h2>Hitung dan simpan hasil</h2>
+  <div style="display:flex;gap:16px;align-items:end;flex-wrap:wrap">
+    <div style="width:300px"><label for="kuota">Kuota penerima (peringkat teratas yang layak)</label>
+    <input id="kuota" name="kuota" type="number" min="1" value="{{ kuota }}"></div>
+    <button class="btn">Hitung SAW</button>
+  </div>
+</form>
+{% if r.hasil %}
+<div class="card"><h2>1. Matriks keputusan (X)</h2>
+  <p>Nilai tiap calon pada tiap kriteria. C1, C2, C3, C5, C8, C9, C10 sudah dikonversi ke skor 1 sampai 5.</p>
+  {{ tabel(r.matriks, krit, false) }}</div>
+<div class="card"><h2>2. Normalisasi (R)</h2>
+  <div class="rumus">Benefit: r = x / max(x) &nbsp;|&nbsp; Cost: r = min(x) / x</div>
+  {{ tabel(r.normalisasi, krit, true) }}</div>
+<div class="card"><h2>3. Nilai preferensi dan ranking</h2>
+  <div class="rumus">V = Σ (bobot × r)</div>
+  <table><tr><th>Ranking</th><th>Nama</th><th class="n">Nilai V</th><th>Status</th></tr>
+  {% for h in r.hasil %}<tr><td>{{ h.ranking }}</td><td>{{ h.nama }}</td><td class="n">{{ '%.4f'|format(h.nilai) }}</td>
+    <td><span class="badge {{ 'layak' if h.ranking<=kuota else 'tidak' }}">{{ 'Layak' if h.ranking<=kuota else 'Tidak Layak' }}</span></td></tr>{% endfor %}
+  </table></div>
+{% else %}
+<p class="kosong">Belum ada data calon penerima. <a href="{{ url_for('tambah') }}">Tambah data</a> terlebih dahulu.</p>
+{% endif %}
+{% endblock %}

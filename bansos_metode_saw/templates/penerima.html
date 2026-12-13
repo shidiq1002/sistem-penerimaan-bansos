@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block heading %}Data calon penerima{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form class="cari" method="get"><input name="q" value="{{ q }}" placeholder="Cari nama, NIK, atau alamat"><button class="btn sec">Cari</button></form>
+  <a class="btn" href="{{ url_for('tambah') }}">Tambah calon penerima</a>
+</div>
+<div class="card scroll">
+<table>
+  <tr><th>NIK</th><th>Nama</th><th class="n">Umur</th><th>Pekerjaan</th><th class="n">Desil</th><th class="n">Tanggungan</th><th class="n">Pendapatan</th><th>Aksi</th></tr>
+  {% for p in rows %}
+  <tr>
+    <td>{{ p.nik }}</td><td>{{ p.nama }}</td><td class="n">{{ p.umur }}</td><td>{{ p.pekerjaan }}</td>
+    <td class="n">{{ p.desil }}</td><td class="n">{{ p.tanggungan }}</td><td class="n">{{ p.pendapatan|rupiah }}</td>
+    <td class="aksi">
+      <a class="btn sec kecil" href="{{ url_for('ubah', pid=p.id) }}">Ubah</a>
+      <form method="post" action="{{ url_for('hapus', pid=p.id) }}" onsubmit="return confirm('Hapus data {{ p.nama|e }}?')"><button class="btn bahaya kecil">Hapus</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="kosong">Tidak ada data. Tambahkan calon penerima untuk memulai.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

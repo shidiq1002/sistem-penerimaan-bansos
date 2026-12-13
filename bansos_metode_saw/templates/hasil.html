@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block heading %}Hasil perankingan{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <span class="user">Kuota penerima: {{ kuota }} peringkat teratas</span>
+  <div class="aksi"><a class="btn sec" href="{{ url_for('hasil_csv') }}">Unduh Excel (CSV)</a><button class="btn" onclick="window.print()">Cetak / simpan PDF</button></div>
+</div>
+<div class="card scroll">
+<table>
+  <tr><th>Ranking</th><th>NIK</th><th>Nama</th><th>Alamat</th><th class="n">Nilai V</th><th>Status</th></tr>
+  {% for p in rows %}
+  <tr><td>{{ p.ranking }}</td><td>{{ p.nik }}</td><td>{{ p.nama }}</td><td>{{ p.alamat }}</td>
+    <td class="n">{{ '%.4f'|format(p.nilai_preferensi) }}</td>
+    <td><span class="badge {{ 'layak' if p.status=='Layak' else 'tidak' }}">{{ p.status }}</span></td></tr>
+  {% else %}<tr><td colspan="6" class="kosong">Belum ada hasil. Buka menu Proses SAW lalu pilih Hitung SAW.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

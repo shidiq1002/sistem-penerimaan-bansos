@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block heading %}{{ judul }}{% endblock %}
+{% macro pilih(nama, label, daftar) %}
+<div><label for="{{ nama }}">{{ label }}</label>
+<select id="{{ nama }}" name="{{ nama }}" required>
+  {% for o in daftar %}<option {{ 'selected' if p and p[nama]==o }}>{{ o }}</option>{% endfor %}
+</select></div>
+{% endmacro %}
+{% block content %}
+<form method="post" class="card">
+  <div class="form-grid">
+    <div><label for="nik">NIK</label><input id="nik" name="nik" required minlength="16" maxlength="16" pattern="[0-9]{16}" title="16 digit angka" value="{{ p.nik if p }}"></div>
+    <div><label for="nama">Nama lengkap</label><input id="nama" name="nama" required value="{{ p.nama if p }}"></div>
+    <div><label for="umur">Umur (tahun)</label><input id="umur" name="umur" type="number" min="17" max="120" required value="{{ p.umur if p }}"></div>
+    <div class="lebar"><label for="alamat">Alamat</label><input id="alamat" name="alamat" required value="{{ p.alamat if p }}"></div>
+    {{ pilih('pekerjaan','Pekerjaan',OPSI.pekerjaan) }}
+    {{ pilih('status_kawin','Status perkawinan',OPSI.status) }}
+    {{ pilih('pendidikan','Pendidikan terakhir',OPSI.pendidikan) }}
+    <div><label for="desil">Desil (1 = termiskin, 10 = terkaya)</label><input id="desil" name="desil" type="number" min="1" max="10" required value="{{ p.desil if p }}"></div>
+    {{ pilih('kondisi_rumah','Kondisi rumah',OPSI.rumah) }}
+    <div><label for="tanggungan">Jumlah tanggungan (orang)</label><input id="tanggungan" name="tanggungan" type="number" min="0" max="30" required value="{{ p.tanggungan if p }}"></div>
+    <div><label for="pendapatan">Pendapatan per bulan (Rp)</label><input id="pendapatan" name="pendapatan" type="number" min="0" step="1000" required value="{{ p.pendapatan if p }}"></div>
+    {{ pilih('disabilitas','Disabilitas',OPSI.disabilitas) }}
+    {{ pilih('aset','Kepemilikan aset',OPSI.aset) }}
+  </div>
+  <div class="bar-actions"><button class="btn">Simpan data</button><a class="btn sec" href="{{ url_for('penerima') }}">Batal</a></div>
+</form>
+{% endblock %}

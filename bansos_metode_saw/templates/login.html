@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk | Sistem Penerimaan Bansos</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="login-wrap">
+  <div class="login-side">
+    <h1>Bantuan sosial tepat sasaran, dihitung secara transparan.</h1>
+    <p>Data calon penerima diberi skor dari sepuluh kriteria, lalu diurutkan dengan metode Simple Additive Weighting.</p>
+  </div>
+  <div class="login-form">
+    <form method="post">
+      <h2 style="font-size:22px">Masuk ke sistem</h2>
+      {% for kategori, pesan in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ kategori }}">{{ pesan }}</div>
+      {% endfor %}
+      <div class="field"><label for="username">Username</label><input id="username" name="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required></div>
+      <button class="btn" style="width:100%">Masuk</button>
+      <p class="hint">Akun awal: admin / admin123. Ganti setelah pertama kali masuk.</p>
+    </form>
+  </div>
+</div>
+</body></html>
